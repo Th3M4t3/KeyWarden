@@ -1,0 +1,16 @@
+name: keywarden
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      # 127.0.0.1 inside a container is unreachable from other containers.
+      # No port is published, so only the frontend container can reach it.
+      SERVER_ADDRESS: 0.0.0.0
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - backend
